@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crypto Trading Simulator</title>
+<style>
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #fff;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 30px;
+    background: rgba(0,0,0,0.7);
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0,255,255,0.3);
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+.balance, .price {
+    font-size: 1.5em;
+    margin-bottom: 15px;
+}
+
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #00ffff, #ff00ff);
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #0ff;
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>Crypto Trading Simulator</h1>
+    <div class="balance">USD Balance: $<span id="usd-balance">1000</span></div>
+    <div class="balance">Crypto Balance: <span id="crypto-balance">0</span> BTC</div>
+    <div class="price">Current BTC Price: $<span id="btc-price">50000</span></div>
+
+    <button onclick="buyCrypto()">Kupi</button>
+    <button onclick="sellCrypto()">Prodaj</button>
+</div>
+
+<script>
+let usdBalance = 1000;
+let cryptoBalance = 0;
+let btcPrice = 50000;
+
+// Funkcija za simulaciju cijene (nasumična mala promjena)
+function updatePrice() {
+    let change = (Math.random() - 0.5) * 1000; // +/- 500$
+    btcPrice = Math.max(1000, btcPrice + change);
+    document.getElementById('btc-price').innerText = btcPrice.toFixed(2);
+}
+
+// Funkcije kupnje/prodaje
+function buyCrypto() {
+    let amount = usdBalance / btcPrice; // kupi koliko može sa svim USD
+    cryptoBalance += amount;
+    usdBalance = 0;
+    updateDisplay();
+}
+
+function sellCrypto() {
+    let usdGained = cryptoBalance * btcPrice;
+    usdBalance += usdGained;
+    cryptoBalance = 0;
+    updateDisplay();
+}
+
+function updateDisplay() {
+    document.getElementById('usd-balance').innerText = usdBalance.toFixed(2);
+    document.getElementById('crypto-balance').innerText = cryptoBalance.toFixed(6);
+}
+
+// Update cijene svake sekunde
+setInterval(updatePrice, 1000);
+</script>
+</body>
+</html>
